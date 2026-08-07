@@ -25,6 +25,7 @@ def create_app() -> Application:
 
     # Account commands
     app.add_handler(CommandHandler("start", h.start))
+    app.add_handler(CommandHandler("menu", h.menu))
     app.add_handler(CommandHandler("help", h.help))
     app.add_handler(CommandHandler("commands", h.commands))
     app.add_handler(CommandHandler("id", h.id_cmd))
