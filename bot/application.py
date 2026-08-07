@@ -20,20 +20,51 @@ def create_app() -> Application:
     )
 
     # Add handlers
-    command_handlers = CommandHandlers()
-    callback_handlers = CallbackHandlers()
+    h = CommandHandlers()
+    cb = CallbackHandlers()
 
-    app.add_handler(CommandHandler("start", command_handlers.start))
-    app.add_handler(CommandHandler("help", command_handlers.help))
-    app.add_handler(CommandHandler("wallet", command_handlers.wallet))
-    app.add_handler(CommandHandler("limit", command_handlers.limit_order))
-    app.add_handler(CommandHandler("dca", command_handlers.dca))
-    app.add_handler(CommandHandler("orders", command_handlers.orders))
-    app.add_handler(CommandHandler("cancel", command_handlers.cancel))
-    app.add_handler(CommandHandler("settings", command_handlers.settings))
-    
+    # Account commands
+    app.add_handler(CommandHandler("start", h.start))
+    app.add_handler(CommandHandler("help", h.help))
+    app.add_handler(CommandHandler("commands", h.commands))
+    app.add_handler(CommandHandler("id", h.id_cmd))
+    app.add_handler(CommandHandler("info", h.info))
+    app.add_handler(CommandHandler("stats", h.stats))
+    app.add_handler(CommandHandler("setup", h.setup))
+    app.add_handler(CommandHandler("doc", h.doc))
+    app.add_handler(CommandHandler("speed", h.speed))
+
+    # Wallet & Trading
+    app.add_handler(CommandHandler("wallet", h.wallet))
+    app.add_handler(CommandHandler("balance", h.balance))
+    app.add_handler(CommandHandler("limit", h.limit_order))
+    app.add_handler(CommandHandler("dca", h.dca))
+    app.add_handler(CommandHandler("orders", h.orders))
+    app.add_handler(CommandHandler("cancel", h.cancel))
+    app.add_handler(CommandHandler("split", h.split))
+    app.add_handler(CommandHandler("trade", h.trade))
+
+    # Portfolio
+    app.add_handler(CommandHandler("portfolio", h.portfolio))
+    app.add_handler(CommandHandler("positions", h.positions))
+    app.add_handler(CommandHandler("history", h.history))
+
+    # Utilities
+    app.add_handler(CommandHandler("price", h.price))
+    app.add_handler(CommandHandler("alerts", h.alerts))
+    app.add_handler(CommandHandler("gas", h.gas))
+
+    # Settings
+    app.add_handler(CommandHandler("settings", h.settings))
+
+    # Support
+    app.add_handler(CommandHandler("contact", h.contact))
+    app.add_handler(CommandHandler("create_ticket", h.create_ticket))
+    app.add_handler(CommandHandler("pending_tickets", h.pending_tickets))
+    app.add_handler(CommandHandler("reply_ticket", h.reply_ticket))
+
     # Callback handlers for inline buttons
-    app.add_handler(CallbackQueryHandler(callback_handlers.handle_callback))
+    app.add_handler(CallbackQueryHandler(cb.handle_callback))
 
     # Error handler
     app.add_error_handler(error_handler)
